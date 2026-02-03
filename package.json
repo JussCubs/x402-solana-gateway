@@ -1,0 +1,53 @@
+{
+  "name": "x402-solana-gateway",
+  "version": "1.0.0",
+  "description": "Turn any API into a paid API with one line of code. AI agents pay with USDC on Solana via the x402 protocol.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "server": "tsx src/server/index.ts",
+    "server:dev": "tsx watch src/server/index.ts",
+    "client:demo": "tsx demo/client-demo.ts",
+    "dashboard": "cd dashboard && next dev -p 3080",
+    "dashboard:build": "cd dashboard && next build",
+    "demo": "concurrently \"npm run server\" \"sleep 3 && npm run client:demo\"",
+    "setup": "bash scripts/setup.sh",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0",
+    "bs58": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-fetch": "^3.3.2",
+    "tweetnacl": "^1.0.3",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/uuid": "^10.0.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "x402",
+    "solana",
+    "micropayments",
+    "usdc",
+    "ai-agents",
+    "pay-per-use",
+    "api-monetization",
+    "http-402"
+  ],
+  "license": "MIT"
+}
